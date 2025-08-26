@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualisasi Gangguan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>Sistem Monitoring Trouble Radio</header>
+
+  <div class="container">
+    <h2>Visualisasi Diagram</h2>
+
+    <div class="chart-container">
+      
+      <canvas id="chartTanggal"></canvas>
+    </div>
+
+    <div class="chart-container">
+      
+      <canvas id="chartKriteria"></canvas>
+    </div>
+  </div>
+
+ <div class="container">
+    <div class="button-group">
+      <button onclick="window.location.href='index.html'">Home</button>
+      <button onclick="window.location.href='input.html'">Tambah Trouble</button>
+      <button onclick="window.location.href='tabel.html'">Daftar Gangguan</button>
+    </div>
+
+  <script src="charts.js"></script>
+  <script>
+  // Ambil data dari localStorage
+  const data = JSON.parse(localStorage.getItem("tabel.js")) || [];
+  createCharts(data);
+</script>
+</body>
+</html>

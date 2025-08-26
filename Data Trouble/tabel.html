@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Gangguan</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <header>Sistem Monitoring Trouble Radio</header>
+
+    <div class="container">
+      <h2>Daftar Gangguan</h2>
+      <table id="troubleTable" border="1">
+        <thead>
+          <tr>
+            <th>Lokasi</th>
+            <th>DAOP</th>
+            <th>UPT</th>
+            <th>No. Seri Lokomotif</th>
+            <th>Dipo Induk</th>
+            <th>Tipe Radio</th>
+            <th>Tanggal Gangguan</th>
+            <th>Gangguan</th>
+            <th>Penyebab</th>
+            <th>Tindak Lanjut</th>
+            <th>Kriteria</th>
+            <th>Keterangan</th>
+            <th>Status</th>
+            
+          </tr>
+        </thead>
+
+        <tbody></tbody>
+      </table>
+
+      <button type="button" class="export" onclick="exportFromSheet()">
+        Ekspor ke Excel
+      </button>
+
+    </div>
+
+    <div class="container">
+      <div class="button-group">
+        <button type="button" onclick="window.location.href='index.html'">
+          Kembali ke Home
+        </button>
+        <button type="button" onclick="window.location.href='input.html'">
+          Form Input Trouble
+        </button>
+        <button type="button" onclick="window.location.href='charts.html'">
+          Visualisasi Diagram
+        </button>
+      </div>
+    </div>
+
+    <script src="tabel.js"></script>
+    <script src="export.js"></script>
+    <script>
+      fetchDataToTable();
+    </script>
+  </body>
+</html>

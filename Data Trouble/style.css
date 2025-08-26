@@ -1,0 +1,191 @@
+/* -------------------- Body -------------------- */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f4f7fa;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* -------------------- Header -------------------- */
+header {
+  background-color: #0033A0;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* -------------------- Container -------------------- */
+.container {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin: 20px auto;
+  width: 90%;
+  max-width: 1250px;
+}
+
+/* -------------------- Chart Container -------------------- */
+.chart-container {
+  width: 90%;
+  max-width: 700px;
+  height: 400px;           /* tinggi chart proporsional */
+  margin: 40px auto;       /* tengah horizontal + jarak antar chart */
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Judul chart */
+.chart-container h3 {
+  text-align: center;
+  font-size: 18px;
+  color: #0033A0;
+  margin-bottom: 15px;
+}
+
+
+/* -------------------- Judul -------------------- */
+h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #0033A0;
+  border-left: 4px solid #0033A0;
+  padding-left: 10px;
+}
+
+/* -------------------- Form Input -------------------- */
+input, select, textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #0033A0;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,51,160,0.4);
+}
+
+/* -------------------- Buttons -------------------- */
+button, .export {
+  padding: 10px 20px;
+  background-color: #F37021;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+button:hover, .export:hover { opacity: 0.9; }
+
+/* Tombol Edit & Hapus */
+button.edit { background-color: #0033A0; }
+button.delete { background-color: #d9534f; }
+button.edit:hover, button.delete:hover { opacity: 0.85; }
+
+/* -------------------- Table -------------------- */
+.table-container { overflow-x: auto; }
+
+#troubleTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+}
+
+#troubleTable th, #troubleTable td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  word-wrap: break-word;
+}
+
+#troubleTable th {
+  background-color: #0033A0;
+  color: white;
+  text-align: center;
+}
+
+#troubleTable th:last-child,
+#troubleTable td:last-child {
+  width: 70px;
+  text-align: center;
+}
+
+#troubleTable th:nth-child(13), 
+#troubleTable td:nth-child(13) {
+  width: 120px;
+  text-align: center;
+}
+
+#troubleTable td button { margin: 2px; }
+
+#troubleTable tr:nth-child(even) { background: #f9f9f9; }
+#troubleTable tr:hover { background: #f1f7ff; }
+
+/* -------------------- Status Dropdown -------------------- */
+select.status {
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+select.status.done {
+  background-color: #4CAF50;
+  color: white;
+}
+
+select.status.on-progress {
+  background-color: #FFC107;
+  color: black;
+}
+
+/* -------------------- Chart -------------------- */
+.chart-container {
+  width: 90%;
+  max-width: 800px;
+  margin: 30px auto 50px auto;
+}
+
+.chart-container {
+  width: 90%;
+  max-width: 800px;
+  margin: 30px auto 50px auto; /* atas, horizontal, bawah */
+}
+
+
+/* -------------------- Responsiveness -------------------- */
+@media (max-width: 1024px) {
+  header { font-size: 22px; padding: 15px; }
+  h2 { font-size: 18px; }
+  button, .export { font-size: 13px; padding: 8px 16px; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 20px; }
+  #troubleTable th, #troubleTable td { font-size: 13px; padding: 6px; }
+  .chart-container { width: 95%; margin: 25px auto 40px auto; }
+}
+
+@media (max-width: 480px) {
+  header { font-size: 18px; padding: 12px; }
+  h2 { font-size: 16px; }
+  input, select, textarea { font-size: 13px; padding: 8px; }
+  button, .export { font-size: 12px; padding: 6px 12px; }
+  #troubleTable th, #troubleTable td { font-size: 12px; padding: 5px; }
+  .chart-container { width: 100%; margin: 20px auto 35px auto; }
+}
