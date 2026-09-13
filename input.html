@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Input - Sistem Monitoring Trouble Radio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Data Trouble</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">Dashboard</a>
+        <a href="input.html" class="nav-item active">Input Trouble</a>
+        <a href="tabel.html" class="nav-item">Daftar Gangguan</a>
+        <a href="charts.html" class="nav-item">Visualisasi</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <h1>Sistem Monitoring Trouble Radio</h1>
+      </header>
+
+      <div class="container">
+        <h2 class="page-title">Form Input Trouble</h2>
+        
+        <div class="card">
+          <form id="troubleForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Lokasi</label>
+                <input type="text" id="lokasi" name="lokasi" required>
+              </div>
+              <div class="form-group">
+                <label>DAOP</label>
+                <input type="text" id="daop" name="daop" required>
+              </div>
+              <div class="form-group">
+                <label>UPT</label>
+                <input type="text" id="upt" name="upt" required>
+              </div>
+              <div class="form-group">
+                <label>No. Seri Lokomotif</label>
+                <input type="text" id="noSeri" name="noSeri" required>
+              </div>
+              <div class="form-group">
+                <label>Dipo Induk</label>
+                <input type="text" id="dipoInduk" name="dipoInduk" required>
+              </div>
+              <div class="form-group">
+                <label>Tipe Radio</label>
+                <input type="text" id="tipeRadio" name="tipeRadio" required>
+              </div>
+              <div class="form-group">
+                <label>Tanggal Gangguan</label>
+                <input type="date" id="tanggalGangguan" name="tanggalGangguan" required>
+              </div>
+              <div class="form-group">
+                <label>Gangguan</label>
+                <input type="text" id="gangguan" name="gangguan" required>
+              </div>
+              <div class="form-group">
+                <label>Penyebab</label>
+                <input type="text" id="penyebab" name="penyebab" required>
+              </div>
+              <div class="form-group">
+                <label>Tindak Lanjut</label>
+                <input type="text" id="tindakLanjut" name="tindakLanjut" required>
+              </div>
+              <div class="form-group">
+                <label>Kriteria</label>
+                <select id="kriteria" name="kriteria" required>
+                  <option value="" disabled selected>Pilih kriteria</option>
+                  <option value="console">Console</option>
+                  <option value="hank">Hank</option>
+                  <option value="konektor">Konektor</option>
+                  <option value="handset">Handset</option>
+                  <option value="power">Power</option>
+                  <option value="dan lain-lain">Dan lain-lain</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label>Keterangan</label>
+                <textarea id="keterangan" name="keterangan" rows="3"></textarea>
+              </div>
+            </div>
+            
+            <div class="btn-group">
+              <button type="submit" class="btn primary">Tambahkan Trouble</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="input.js"></script>
+</body>
+</html>

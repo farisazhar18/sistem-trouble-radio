@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualisasi Gangguan - Sistem Monitoring Trouble Radio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Data Trouble</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">Dashboard</a>
+        <a href="input.html" class="nav-item">Input Trouble</a>
+        <a href="tabel.html" class="nav-item">Daftar Gangguan</a>
+        <a href="charts.html" class="nav-item active">Visualisasi</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <h1>Sistem Monitoring Trouble Radio</h1>
+      </header>
+
+      <div class="container">
+        <h2 class="page-title">Visualisasi Diagram</h2>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Grafik Berdasarkan Tanggal</h3>
+            <div class="chart-wrapper">
+              <canvas id="chartTanggal"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Grafik Berdasarkan Kriteria</h3>
+            <div class="chart-wrapper">
+              <canvas id="chartKriteria"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="charts.js"></script>
+</body>
+</html>

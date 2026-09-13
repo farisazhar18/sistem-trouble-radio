@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Sistem Monitoring Trouble Radio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Data Trouble</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item active">Dashboard</a>
+        <a href="input.html" class="nav-item">Input Trouble</a>
+        <a href="tabel.html" class="nav-item">Daftar Gangguan</a>
+        <a href="charts.html" class="nav-item">Visualisasi</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <h1>Sistem Monitoring Trouble Radio</h1>
+      </header>
+
+      <div class="container">
+        <h2 class="page-title">Dashboard Overview</h2>
+        
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+          <div class="summary-card primary">
+            <h4>Total Gangguan</h4>
+            <div class="value" id="summary-total">0</div>
+          </div>
+          <div class="summary-card warning">
+            <h4>Sedang Diproses (On Progress)</h4>
+            <div class="value" id="summary-progress">0</div>
+          </div>
+          <div class="summary-card success">
+            <h4>Selesai (Done)</h4>
+            <div class="value" id="summary-done">0</div>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-bottom: 30px;">
+          <a href="input.html" class="btn primary">Input Gangguan Baru</a>
+          <a href="tabel.html" class="btn secondary">Lihat Semua Data</a>
+        </div>
+
+        <!-- Charts Grid in Dashboard -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Grafik Berdasarkan Tanggal</h3>
+            <div class="chart-wrapper">
+              <canvas id="chartTanggal"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Grafik Berdasarkan Kriteria</h3>
+            <div class="chart-wrapper">
+              <canvas id="chartKriteria"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="charts.js"></script>
+  <script>
+    // Logika tambahan untuk Summary Cards Dashboard
+    async function loadDashboardSummary() {
+      try {
+        const response = await fetch(scriptURL);
+        const data = await response.json();
+        
+        // Data format: array of arrays. 
+        // Index 12 is likely 'Status' based on typical table columns in tabel.html
+        // We will recount total, done, on-progress
+        let total = data.length;
+        let doneCount = 0;
+        let progressCount = 0;
+
+        data.forEach(row => {
+          // Check status column (index 12 or the last column)
+          // To be safe, we check if any cell contains 'done' or 'on progress' (case insensitive)
+          const rowStr = row.join(" ").toLowerCase();
+          if (rowStr.includes("done") || rowStr.includes("selesai")) {
+            doneCount++;
+          } else if (rowStr.includes("progress") || rowStr.includes("proses")) {
+            progressCount++;
+          }
+        });
+
+        document.getElementById("summary-total").innerText = total;
+        document.getElementById("summary-done").innerText = doneCount;
+        document.getElementById("summary-progress").innerText = progressCount;
+
+      } catch (err) {
+        console.error("Gagal memuat data summary:", err);
+      }
+    }
+    
+    // loadDashboardSummary is independent of charts loading
+    document.addEventListener("DOMContentLoaded", loadDashboardSummary);
+  </script>
+</body>
+</html>

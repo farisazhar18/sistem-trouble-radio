@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Gangguan - Sistem Monitoring Trouble Radio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Data Trouble</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">Dashboard</a>
+        <a href="input.html" class="nav-item">Input Trouble</a>
+        <a href="tabel.html" class="nav-item active">Daftar Gangguan</a>
+        <a href="charts.html" class="nav-item">Visualisasi</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <h1>Sistem Monitoring Trouble Radio</h1>
+      </header>
+
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <h2 class="page-title" style="margin-bottom: 0;">Daftar Gangguan</h2>
+          <button type="button" class="btn secondary" onclick="exportFromSheet()">
+            Ekspor ke Excel
+          </button>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+          <div class="table-wrapper" style="border: none; border-radius: 0; box-shadow: none;">
+            <table id="troubleTable">
+              <thead>
+                <tr>
+                  <th>Lokasi</th>
+                  <th>DAOP</th>
+                  <th>UPT</th>
+                  <th>No. Seri Lokomotif</th>
+                  <th>Dipo Induk</th>
+                  <th>Tipe Radio</th>
+                  <th>Tanggal Gangguan</th>
+                  <th>Gangguan</th>
+                  <th>Penyebab</th>
+                  <th>Tindak Lanjut</th>
+                  <th>Kriteria</th>
+                  <th>Keterangan</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="tabel.js"></script>
+  <script src="export.js"></script>
+  <script>
+    fetchDataToTable();
+  </script>
+</body>
+</html>
